@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Tour One Day in Kamphaeng Phet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-canvas: #FAF6F0;       /* สีพื้นหลังกระดาษอาร์ตโบราณ */
+            --primary-ink: #3C4A3E;     /* สีเขียวเข้มของหมึกวาดธรรมชาติ */
+            --accent-terracotta: #B85C38; /* สีน้ำตาลส้มอิฐศิลาแลง */
+            --card-paper: #FFFFFF;      /* สีพื้นหลังการ์ดสีขาวนวล */
+            --shadow-art: rgba(60, 74, 62, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: var(--bg-canvas);
+            color: var(--primary-ink);
+            line-height: 1.6;
+            padding: 0 0 40px 0;
+        }
+
+        /* ส่วนหัวเว็บไซต์ (Artistic Header Component) */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px 20px;
+            border-bottom: 2px dashed rgba(184, 92, 56, 0.3);
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-family: 'Charm', cursive;
+            font-size: 3.5rem;
+            color: var(--primary-ink);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: var(--accent-terracotta);
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        /* การจัดหน้าแบบ Grid สำหรับการ์ดสถานที่ */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .places-grid {
+            display: block;
+        }
+
+        .place-card {
+            background-color: var(--card-paper);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px var(--shadow-art);
+            margin-bottom: 35px;
+            border: 1px solid rgba(60, 74, 62, 0.05);
+            display: table;
+            width: 100%;
+        }
+
+        .card-image-side, .card-content-side {
+            display: table-cell;
+            vertical-align: middle;
+            width: 50%;
+        }
+
+        .card-image-side img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            display: block;
+            filter: sepia(15%) contrast(95%); /* ให้ภาพถ่ายกลมกลืนกับมู้ดภาพวาด */
+        }
+
+        .card-content-side {
+            padding: 40px;
+        }
+
+        /* สลับฝั่งภาพ ซ้าย-ขวา เพื่อเพิ่มเลเยอร์ความสวยงามเชิง UI */
+        .place-card:nth-child(even) .card-image-side {
+            float: right;
+        }
+        .place-card:nth-child(even) .card-content-side {
+            float: left;
+        }
+
+        .place-number {
+            display: inline-block;
+            background-color: var(--accent-terracotta);
+            color: var(--bg-canvas);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .place-title {
+            font-size: 1.6rem;
+            color: var(--primary-ink);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .place-desc {
+            font-size: 0.95rem;
+            color: #556257;
+            margin-bottom: 25px;
+            font-weight: 300;
+            text-align: justify;
+        }
+
+        /* ปุ่มนำทางประจำจุด (Individual Route Button) */
+        .btn-route {
+            display: inline-flex;
+            align-items: center;
+            background-color: transparent;
+            color: var(--accent-terracotta);
+            border: 2px solid var(--accent-terracotta);
+            padding: 10px 22px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-route:hover {
+            background-color: var(--accent-terracotta);
+            color: var(--bg-canvas);
+            box-shadow: 0 4px 12px rgba(184, 92, 56, 0.2);
+        }
+
+        /* ส่วนแสดงผลแผนที่ด้านล่างสุด (Bottom Map Segment) */
+        .map-section {
+            margin-top: 60px;
+            background-color: var(--card-paper);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 15px 40px var(--shadow-art);
+            border: 1px solid rgba(60, 74, 62, 0.05);
+        }
+
+        .map-header {
+            display: table;
+            width: 100%;
+            margin-bottom: 25px;
+        }
+
+        .map-title-block {
+            display: table-cell;
+            vertical-align: middle;
+        }
+
+        .map-title-block h2 {
+            font-family: 'Charm', cursive;
+            font-size: 2.5rem;
+            color: var(--primary-ink);
+        }
+
+        .map-action-block {
+            display: table-cell;
+            vertical-align: middle;
+            text-align: right;
+        }
+
+        /* ปุ่มนำทางแผนที่รวมขนาดใหญ่ (Explore Route Master Button) */
+        .btn-explore-master {
+            display: inline-block;
+            background-color: var(--primary-ink);
+            color: var(--bg-canvas);
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary-ink);
+        }
+
+        .btn-explore-master:hover {
+            background-color: transparent;
+            color: var(--primary-ink);
+            box-shadow: 0 6px 16px rgba(60, 74, 62, 0.15);
+        }
+
+        .map-frame-container {
+            width: 100%;
+            height: 500px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(60, 74, 62, 0.1);
+            /* ประยุกต์ใช้ CSS Filter เพื่อจัดมู้ดแผนที่ดิจิทัลให้ดูอาร์ตเหมือนสีกระดาษ */
+            filter: sepia(25%) contrast(95%) brightness(102%);
+        }
+
+        /* รองรับการยืดหยุ่นหน้าจอมือถือ (Responsive Design) */
+        @media (max-width: 768px) {
+            .card-image-side, .card-content-side, .map-title-block, .map-action-block {
+                display: block;
+                width: 100% !important;
+                float: none !important;
+                text-align: left !important;
+            }
+            .map-action-block { margin-top: 15px; }
+            .card-content-side { padding: 25px; }
+            header h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Mini Tour Kamphaeng Phet</h1>
+        <p>— เสน่ห์เมืองเก่า เล่าเรื่องผ่านภาพวาดใน 1 วัน —</p>
+    </header>
+
+    <div class="container">
+        <div class="places-grid">
+            {% for loc in locations %}
+            <div class="place-card">
+                <div class="card-image-side">
+                    <img src="{{ loc.img_url }}" alt="{{ loc.name }}">
+                </div>
+                <div class="card-content-side">
+                    <span class="place-number">{{ loc.id }}</span>
+                    <h3 class="place-title">{{ loc.name }}</h3>
+                    <p class="place-desc">{{ loc.desc }}</p>
+                    <a href="{{ loc.gmaps_url }}" target="_blank" class="btn-route">📍 ข้อมูลเส้นทาง</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="map-section">
+            <div class="map-header">
+                <div class="map-title-block">
+                    <h2>แผนที่บันทึกการเดินทาง</h2>
+                </div>
+                <div class="map-action-block">
+                    <a href="{{ all_route_gmaps }}" target="_blank" class="btn-explore-master">🧭 Explore Route (นำทางทริป)</a>
+                </div>
+            </div>
+            <div class="map-frame-container">
+                {{ map_html | safe }}
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
